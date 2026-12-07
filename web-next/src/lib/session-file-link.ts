@@ -78,7 +78,7 @@ export function markdownUrlTransform(value: string): string {
 
 /**
  * Whether a `//host/share/...` destination is a Windows UNC share (single-label
- * LAN hostname like `//zenithbim-xm/share/...` or RFC1918 IP) rather than a
+ * LAN hostname like `//fileserver/share/...` or RFC1918 IP) rather than a
  * protocol-relative public web URL like `//cdn.example/x.js`.
  */
 export function isUncSharePath(value: string): boolean {

@@ -36,7 +36,7 @@ test("isExternalMarkdownHref classifies web, anchors and file destinations", () 
   assert.equal(isExternalMarkdownHref("file:///tmp/a.pdf"), false)
   assert.equal(isExternalMarkdownHref("out/a.pdf"), false)
   assert.equal(isExternalMarkdownHref("C:\\Users\\me\\a.txt"), false)
-  assert.equal(isExternalMarkdownHref("//zenithbim-xm/SH_CrossOffice Share/01_P4.png"), false)
+  assert.equal(isExternalMarkdownHref("//fileserver/SharedDocs/diagram.png"), false)
   assert.equal(isExternalMarkdownHref("//192.168.2.10/share/a.png"), false)
 })
 
@@ -55,16 +55,16 @@ test("sessionFileLinkPath handles plain, tilde, drive and spaced paths", () => {
   assert.equal(sessionFileLinkPath("out/季度 报告.pdf"), "out/季度 报告.pdf")
   assert.equal(sessionFileLinkPath("<file:///tmp/a b.pdf>"), "/tmp/a b.pdf")
   assert.equal(
-    sessionFileLinkPath("<//zenithbim-xm/SH_CrossOffice Share/01_P4.png>"),
-    "//zenithbim-xm/SH_CrossOffice Share/01_P4.png",
+    sessionFileLinkPath("<//fileserver/SharedDocs/diagram.png>"),
+    "//fileserver/SharedDocs/diagram.png",
   )
   assert.equal(
-    sessionFileLinkPath("\\\\zenithbim-xm\\SH_CrossOffice Share\\01_P4.png"),
-    "\\\\zenithbim-xm\\SH_CrossOffice Share\\01_P4.png",
+    sessionFileLinkPath("\\\\fileserver\\SharedDocs\\diagram.png"),
+    "\\\\fileserver\\SharedDocs\\diagram.png",
   )
   assert.equal(
-    sessionFileLinkPath("C:\\Users\\BIM-Agent03\\work\\fence-66.png"),
-    "C:\\Users\\BIM-Agent03\\work\\fence-66.png",
+    sessionFileLinkPath("C:\\Users\\alice\\work\\preview.png"),
+    "C:\\Users\\alice\\work\\preview.png",
   )
 })
 
