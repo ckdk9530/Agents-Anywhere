@@ -409,7 +409,7 @@ function ArtifactCard({
   const kind = textOf(item.content.kind) || "artifact"
   if (kind === "diff") return null
   const path = firstTextOf(item.content.path, item.content.filePath, item.content.file, item.content.uri)
-  const mediaType = textOf(item.content.mediaType)
+  const mediaType = textOf(item.content.mediaType) ?? ""
   const isImageArtifact = kind === "image" || Boolean(path && attachmentIsImage(path, mediaType))
   const title = path ?? kind
   const markerContent = (
